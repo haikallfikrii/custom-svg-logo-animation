@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumentasi — Paulson Fire & Flood Logo Scroll Widget</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fc;
+    }
+
+    /* ── Cover ── */
+    .cover {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1b2a4a 60%, #1a3a5c 100%);
+      color: white;
+      padding: 80px 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: rgba(222,1,43,0.12);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 40%;
+      width: 300px; height: 300px;
+      background: rgba(29,66,138,0.15);
+      border-radius: 50%;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(222,1,43,0.8);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover h1 span { color: #de012b; }
+    .cover .subtitle {
+      font-size: 16px;
+      opacity: 0.75;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta-item label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-bottom: 2px;
+    }
+    .cover-meta-item span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 40px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: white;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 40px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .toc h2 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 14px; }
+    .toc ol { padding-left: 18px; }
+    .toc li { margin: 6px 0; }
+    .toc a { color: #1b2a4a; text-decoration: none; font-weight: 500; }
+    .toc a:hover { color: #de012b; }
+
+    /* ── Sections ── */
+    section { margin-bottom: 48px; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0d1b2a;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8eaf0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; height: 30px;
+      background: #de012b;
+      color: white;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1b2a4a;
+      margin: 24px 0 10px;
+    }
+
+    p { margin-bottom: 12px; color: #333; }
+
+    /* ── Cards ── */
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 12px 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border-left: 4px solid #e8eaf0;
+    }
+    .card.red   { border-left-color: #de012b; }
+    .card.blue  { border-left-color: #1d428a; }
+    .card.green { border-left-color: #16a34a; }
+    .card.gray  { border-left-color: #94a3b8; }
+
+    /* ── Code ── */
+    pre {
+      background: #0d1b2a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 14px 0;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    }
+    code {
+      background: #eef0f6;
+      color: #c0392b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .comment { color: #64748b; }
+    .keyword { color: #93c5fd; }
+    .string  { color: #86efac; }
+    .number  { color: #fbbf24; }
+    .prop    { color: #c4b5fd; }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-size: 14px;
+    }
+    th {
+      background: #0d1b2a;
+      color: white;
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid #f1f3f7;
+      color: #444;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8f9fc; }
+    td code { font-size: 12px; }
+
+    /* ── Timeline / steps ── */
+    .steps { margin: 14px 0; }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: #1b2a4a;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 14px; margin-bottom: 3px; color: #0d1b2a; }
+    .step-body p { font-size: 14px; color: #555; margin: 0; }
+
+    /* ── Version badge ── */
+    .version-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+    .version-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: white;
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .v-badge {
+      flex-shrink: 0;
+      background: #0d1b2a;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+    .v-badge.final { background: #de012b; }
+    .v-desc strong { display: block; font-size: 14px; color: #1b2a4a; margin-bottom: 3px; }
+    .v-desc span { font-size: 13px; color: #666; }
+
+    /* ── Diagram ── */
+    .diagram {
+      background: #0d1b2a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 14px 0;
+    }
+    .diagram .box { color: #93c5fd; }
+    .diagram .arrow { color: #64748b; }
+    .diagram .label { color: #86efac; }
+    .diagram .note { color: #fbbf24; }
+
+    /* ── Math box ── */
+    .math-box {
+      background: #f0f4ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      font-family: 'Consolas', monospace;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      line-height: 2;
+    }
+
+    /* ── Info callout ── */
+    .callout {
+      display: flex;
+      gap: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: #78350f;
+    }
+    .callout.info { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+    .callout.danger { background: #fff1f2; border-color: #fca5a5; color: #7f1d1d; }
+    .callout.success { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+    .callout-icon { font-size: 18px; flex-shrink: 0; }
+
+    /* ── Footer ── */
+    footer {
+      background: #0d1b2a;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+    footer strong { color: white; }
+
+    /* Print styles */
+    @media print {
+      body { background: white; font-size: 13px; }
+      .cover { padding: 50px 40px 40px; }
+      .container { padding: 32px 40px; }
+      h2 { font-size: 18px; }
+      pre { font-size: 11px; }
+      table { font-size: 12px; }
+      section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-badge">Dokumentasi Teknis</div>
+  <h1>Paulson <span>Fire &amp; Flood</span><br>Logo Scroll Widget</h1>
+  <p class="subtitle">Dynamic SVG Logo dengan Animasi Staggered Scroll — Elementor HTML Widget</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <label>Platform</label>
+      <span>WordPress + Elementor</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Versi Final</label>
+      <span>v10 (logo-animation copy 10.html)</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Teknologi</label>
+      <span>HTML · CSS · Vanilla JS · SVG</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Tanggal</label>
+      <span>29 April 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BODY ══════════ -->
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>Daftar Isi</h2>
+    <ol>
+      <li><a href="#s1">Gambaran Umum</a></li>
+      <li><a href="#s2">Arsitektur HTML</a></li>
+      <li><a href="#s3">Sistem CSS</a></li>
+      <li><a href="#s4">Kalkulasi Ukuran SVG</a></li>
+      <li><a href="#s5">Sistem Animasi (JavaScript)</a></li>
+      <li><a href="#s6">Riwayat Versi &amp; Masalah yang Diperbaiki</a></li>
+      <li><a href="#s7">Cara Instalasi di Elementor</a></li>
+      <li><a href="#s8">Referensi Variabel &amp; Konstanta</a></li>
+    </ol>
+  </div>
+
+  <!-- ── 1. GAMBARAN UMUM ── -->
+  <section id="s1">
+    <h2><span class="num">1</span> Gambaran Umum</h2>
+
+    <p>Widget ini menampilkan logo Paulson Fire &amp; Flood di dalam header WordPress/Elementor dengan <strong>dua mode tampilan</strong> yang bertransisi secara otomatis berdasarkan posisi scroll pengguna:</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0;">
+      <div class="card blue">
+        <strong style="display:block;margin-bottom:6px;color:#1d428a;">🖼 Logo Utama (Full)</strong>
+        <p style="margin:0;font-size:14px;">Teks lengkap <strong>PAULSON FIRE &amp; FLOOD</strong> dengan ikon bulat beranimasi. Tampil saat halaman di posisi atas (scroll ≤ 40px).</p>
+      </div>
+      <div class="card red">
+        <strong style="display:block;margin-bottom:6px;color:#de012b;">🏷 Logo Pendek (PFF)</strong>
+        <p style="margin:0;font-size:14px;">Badge kompak — ikon + huruf <strong>P F F</strong>. Tampil saat pengguna sudah scroll ke bawah (&gt; 40px), menghemat ruang header.</p>
+      </div>
+    </div>
+
+    <h3>Fitur Utama</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>Animasi Staggered Letter-by-Letter</strong>
+          <p>Setiap huruf muncul/menghilang satu per satu dari kiri ke kanan (masuk) dan dari kanan ke kiri (keluar), dengan efek spring <em>overshoot</em> yang memberikan kesan hidup dan lentur.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>Sekuensial Penuh</strong>
+          <p>Logo yang sedang aktif <em>selesai menghilang terlebih dahulu</em> sebelum logo berikutnya mulai muncul — tidak ada overlap antar kedua logo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>Responsif &amp; Tidak Overflow</strong>
+          <p>Container menggunakan <code>width: 100%</code> sehingga selalu mengikuti lebar kolom Elementor tanpa pernah menabrak elemen di sebelahnya (misalnya social icons).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>Ikon Bulat Sempurna</strong>
+          <p>Short logo dipecah menjadi dua SVG terpisah — ikon (viewBox kotak 1:1) dan teks PFF — sehingga ikon tidak pernah menjadi oval akibat transformasi CSS.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>Ukuran Proporsional via JS</strong>
+          <p>Ukuran short logo dihitung secara JavaScript berdasarkan tinggi container aktual, sehingga huruf PFF selalu seproporsional dengan huruf PAULSON di semua lebar layar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. ARSITEKTUR HTML ── -->
+  <section id="s2">
+    <h2><span class="num">2</span> Arsitektur HTML</h2>
+
+    <div class="diagram">
+<span class="box">#pfnWrap</span>  <span class="arrow">←── position:relative · width:100%</span>
+│
+├── <span class="box">#pfnFull</span>  <span class="label">[Normal flow — menentukan tinggi container]</span>
+│    └── <span class="box">&lt;svg&gt;</span> viewBox="0 0 166 46"  width:100% max-width:550px
+│         ├── <span class="note">&lt;g data-i="0"&gt;</span>  P
+│         ├── <span class="note">&lt;g data-i="1"&gt;</span>  A
+│         ├── <span class="note">&lt;g data-i="2"&gt;</span>  U
+│         ├── <span class="note">&lt;g data-i="3"&gt;</span>  L
+│         ├── <span class="note">&lt;g data-i="4"&gt;</span>  S
+│         ├── <span class="note">&lt;g data-i="5"&gt;</span>  O (ikon bulat, merah/biru)
+│         ├── <span class="note">&lt;g data-i="6"&gt;</span>  N + bintang
+│         ├── <span class="note">&lt;g data-i="7–11"&gt;</span> F·I·R·E·&amp;
+│         └── <span class="note">&lt;g data-i="12–16"&gt;</span> F·L·O·O·D
+│
+└── <span class="box">#pfnShort</span>  <span class="label">[position:absolute · top:50% overlay]</span>
+     ├── <span class="box">&lt;svg.pfn-short-icon&gt;</span>  viewBox="0 0 40 40"  <span class="arrow">← ikon kotak, selalu bulat</span>
+     │    └── <span class="note">&lt;g data-i="0"&gt;</span>  Ikon merah/biru/putih
+     └── <span class="box">&lt;svg.pfn-short-text&gt;</span>  viewBox="54 0 112 40"  <span class="arrow">← crop ke area huruf saja</span>
+          ├── <span class="note">&lt;g data-i="1"&gt;</span>  P
+          ├── <span class="note">&lt;g data-i="2"&gt;</span>  F
+          └── <span class="note">&lt;g data-i="3"&gt;</span>  F
+    </div>
+
+    <h3>Mengapa Short Logo Dibagi Dua SVG?</h3>
+    <p>Versi awal menggunakan satu SVG dengan CSS <code>scaleX(0.6)</code> untuk merapatkan spasi huruf. Masalahnya: <code>scaleX</code> menekan seluruh SVG secara horizontal, termasuk ikon lingkaran — menghasilkan bentuk oval.</p>
+    <p>Solusi: pisahkan ikon (viewBox kotak 1:1) dan teks PFF (viewBox crop). Ikon bebas dari <code>scaleX</code> sehingga tetap <strong>bulat sempurna</strong>.</p>
+
+    <table>
+      <thead>
+        <tr><th>SVG</th><th>viewBox</th><th>Isi</th><th>Alasan Crop</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.pfn-short-icon</code></td>
+          <td><code>0 0 40 40</code></td>
+          <td>Ikon lingkaran</td>
+          <td>Kotak 1:1 → lingkaran tidak pernah oval</td>
+        </tr>
+        <tr>
+          <td><code>.pfn-short-text</code></td>
+          <td><code>54 0 112 40</code></td>
+          <td>Huruf P, F, F</td>
+          <td>Crop dari x=54 s/d x=166 (P mulai x=58, F terakhir berakhir x=164)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── 3. SISTEM CSS ── -->
+  <section id="s3">
+    <h2><span class="num">3</span> Sistem CSS</h2>
+
+    <h3>Container Utama</h3>
+    <pre><code><span class="prop">.pfn-wrap</span> {
+  <span class="keyword">position</span>: <span class="string">relative</span>;
+  <span class="keyword">width</span>: <span class="string">100%</span>;       <span class="comment">/* mengikuti lebar kolom Elementor */</span>
+  <span class="keyword">overflow</span>: <span class="string">visible</span>;  <span class="comment">/* biarkan spring-bounce melewati batas */</span>
+}</code></pre>
+
+    <div class="callout info">
+      <span class="callout-icon">ℹ</span>
+      <div><strong>Kunci responsivitas:</strong> Menggunakan <code>width: 100%</code>, bukan pixel tetap. Tinggi otomatis ditentukan oleh SVG full logo yang berada dalam <em>normal flow</em> dengan <code>height: auto</code> dan aspect ratio bawaan SVG (166:46).</div>
+    </div>
+
+    <h3>Full Logo (Normal Flow)</h3>
+    <pre><code><span class="prop">.pfn-full</span> { <span class="keyword">display</span>: <span class="string">block</span>; <span class="keyword">width</span>: <span class="string">100%</span>; }
+
+<span class="prop">.pfn-full svg</span> {
+  <span class="keyword">display</span>: <span class="string">block</span>;
+  <span class="keyword">width</span>: <span class="string">100%</span>;
+  <span class="keyword">max-width</span>: <span class="string">550px</span>;  <span class="comment">/* batas maksimal logo */</span>
+  <span class="keyword">height</span>: <span class="string">auto</span>;       <span class="comment">/* tinggi proporsional otomatis */</span>
+}</code></pre>
+
+    <p><code>.pfn-full</code> sengaja dikeluarkan dari <code>position: absolute</code> dan diletakkan dalam normal flow. Tujuannya: SVG <em>menentukan</em> tinggi <code>.pfn-wrap</code> secara otomatis berdasarkan aspect ratio <code>166:46</code>. Tidak perlu deklarasi <code>height</code> eksplisit sama sekali.</p>
+
+    <h3>Short Logo (Absolute Overlay)</h3>
+    <pre><code><span class="prop">.pfn-short</span> {
+  <span class="keyword">position</span>: <span class="string">absolute</span>;
+  <span class="keyword">top</span>: <span class="string">50%</span>;
+  <span class="keyword">left</span>: <span class="string">0</span>;
+  <span class="keyword">transform</span>: <span class="string">translateY(-50%)</span>;  <span class="comment">/* centering vertikal */</span>
+  <span class="keyword">display</span>: <span class="string">flex</span>;
+  <span class="keyword">align-items</span>: <span class="string">center</span>;
+  <span class="keyword">gap</span>: <span class="string">8px</span>;
+  <span class="keyword">max-width</span>: <span class="string">100%</span>;  <span class="comment">/* tidak pernah melebihi .pfn-wrap */</span>
+}
+
+<span class="prop">.pfn-short-icon</span>,
+<span class="prop">.pfn-short-text</span> {
+  <span class="keyword">flex-shrink</span>: <span class="string">0</span>;
+  <span class="keyword">display</span>: <span class="string">block</span>;
+  <span class="comment">/* width & height diset oleh JS — lihat sizeShort() */</span>
+}</code></pre>
+
+    <div class="callout">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Mengapa tidak memakai CSS untuk ukuran short logo?</strong> SVG flex-item dengan <code>height: auto</code> tidak bekerja konsisten di semua browser — beberapa browser me-render dengan <code>height: 0</code>. Ukuran ditetapkan lewat JavaScript untuk keandalan maksimal.</div>
+    </div>
+  </section>
+
+  <!-- ── 4. KALKULASI UKURAN ── -->
+  <section id="s4">
+    <h2><span class="num">4</span> Kalkulasi Ukuran SVG</h2>
+
+    <p>Semua ukuran short logo diturunkan secara matematis dari ukuran huruf kapital logo utama (PAULSON), agar keduanya terlihat selaras.</p>
+
+    <h3>Analisis Full Logo (viewBox 0 0 166 46)</h3>
+    <table>
+      <thead><tr><th>Elemen</th><th>Posisi Y (SVG)</th><th>Tinggi (SVG unit)</th><th>Persentase</th></tr></thead>
+      <tbody>
+        <tr><td>Tinggi total SVG</td><td>0 → 46</td><td>46 unit</td><td>100%</td></tr>
+        <tr><td>Huruf PAULSON (cap height)</td><td>9.37 → 29.21</td><td><strong>19.84 unit</strong></td><td>43.1%</td></tr>
+        <tr><td>Teks FIRE &amp; FLOOD</td><td>36.98 → 45.06</td><td>8.08 unit</td><td>17.6%</td></tr>
+        <tr><td>Whitespace</td><td>sisa</td><td>18.08 unit</td><td>39.3%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Formula Ukuran Short Logo</h3>
+    <div class="math-box">
+      H_container  = pfnWrap.offsetHeight           <span style="color:#94a3b8">// tinggi container aktual (px)</span><br>
+      H_cap        = H_container × (19.84 / 46)     <span style="color:#94a3b8">// tinggi huruf PAULSON</span><br>
+      H_icon       = H_cap × (40 / 36)              <span style="color:#94a3b8">// icon SVG = 40 unit; huruf = 36 unit</span><br>
+      W_text       = H_icon × (112 / 40)            <span style="color:#94a3b8">// viewBox text: lebar 112, tinggi 40</span>
+    </div>
+
+    <h3>Contoh Hasil pada Berbagai Lebar Kolom</h3>
+    <table>
+      <thead>
+        <tr><th>Lebar Kolom</th><th>Tinggi Container</th><th>Cap Height</th><th>Ikon</th><th>Teks PFF</th><th>Total Short</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>550px (maks)</td><td>152px</td><td>65.7px</td><td>73×73px</td><td>204px</td><td>285px</td></tr>
+        <tr><td>400px</td><td>111px</td><td>47.8px</td><td>53×53px</td><td>148px</td><td>209px</td></tr>
+        <tr><td>300px</td><td>83px</td><td>35.9px</td><td>40×40px</td><td>112px</td><td>160px</td></tr>
+        <tr><td>200px</td><td>55px</td><td>23.9px</td><td>27×27px</td><td>75px</td><td>110px</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout success">
+      <span class="callout-icon">✓</span>
+      <div>Short logo selalu muat di dalam kolom pada semua lebar. Ukurannya tumbuh dan menyusut proporsional sehingga huruf PFF selalu seimbang secara visual dengan huruf PAULSON.</div>
+    </div>
+  </section>
+
+  <!-- ── 5. ANIMASI ── -->
+  <section id="s5">
+    <h2><span class="num">5</span> Sistem Animasi (JavaScript)</h2>
+
+    <h3>Konstanta Timing</h3>
+    <table>
+      <thead><tr><th>Konstanta</th><th>Nilai</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><code>STEP</code></td><td>28ms</td><td>Jeda antar huruf (stagger delay)</td></tr>
+        <tr><td><code>DUR_IN</code></td><td>220ms</td><td>Durasi transisi masuk tiap huruf</td></tr>
+        <tr><td><code>DUR_OUT</code></td><td>150ms</td><td>Durasi transisi keluar tiap huruf</td></tr>
+        <tr><td><code>SLIP_IN</code></td><td>−10px</td><td>Offset awal saat huruf masuk (dari kiri)</td></tr>
+        <tr><td><code>SLIP_OUT</code></td><td>+10px</td><td>Offset akhir saat huruf keluar (ke kanan)</td></tr>
+        <tr><td><code>SPRING</code></td><td><code>cubic-bezier(0.22, 1.4, 0.36, 1)</code></td><td>Easing <em>overshoot</em> — efek kenyal/spring</td></tr>
+        <tr><td><code>EASE_OUT</code></td><td><code>cubic-bezier(0.55, 0, 1, 0.45)</code></td><td>Easing keluar — cepat dan tegas</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Alur Animasi saat Scroll Ke Bawah (hideFull)</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Full logo keluar — kanan ke kiri</strong>
+          <p>Huruf D → O → O → L → F → &amp; → ... → P, masing-masing dengan delay <code>i × 28ms</code>. Total durasi exit: <code>16×28 + 150 = 598ms</code>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Menunggu full logo selesai</strong>
+          <p>setTimeout 598ms — memastikan huruf terakhir (P) benar-benar sudah menghilang sebelum lanjut.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Short logo masuk — kiri ke kanan</strong>
+          <p>Ikon → P → F → F, masing-masing dengan delay bertahap. Easing <em>spring</em> memberikan efek <em>bounce</em> ringan saat mendarat.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Alur Animasi saat Scroll Ke Atas (showFull) — kebalikannya</h3>
+    <p>Short logo keluar RTL → tunggu 234ms → full logo masuk LTR dengan spring.</p>
+
+    <h3>Fungsi sizeShort()</h3>
+    <pre><code><span class="keyword">function</span> <span class="prop">sizeShort</span>() {
+  <span class="keyword">var</span> wrapH  = pfnWrap.offsetHeight;
+  <span class="keyword">if</span> (!wrapH) <span class="keyword">return</span>;         <span class="comment">// guard: layout belum siap</span>
+
+  <span class="keyword">var</span> capH   = wrapH  * (<span class="number">19.84</span> / <span class="number">46</span>);
+  <span class="keyword">var</span> iconSz = Math.round(capH * (<span class="number">40</span> / <span class="number">36</span>));
+  <span class="keyword">var</span> textW  = Math.round(iconSz * (<span class="number">112</span> / <span class="number">40</span>));
+
+  shortIcon.style.width  = iconSz + <span class="string">'px'</span>;
+  shortIcon.style.height = iconSz + <span class="string">'px'</span>;
+  shortText.style.width  = textW  + <span class="string">'px'</span>;
+  shortText.style.height = iconSz + <span class="string">'px'</span>;
+}</code></pre>
+
+    <p>Dipanggil pada:</p>
+    <ul style="margin:8px 0 12px 20px;color:#444;font-size:14px;line-height:2;">
+      <li><strong>Init:</strong> dalam <code>requestAnimationFrame</code> setelah layout SVG full logo ter-render</li>
+      <li><strong>Resize:</strong> <code>window.addEventListener('resize', sizeShort)</code> — otomatis menyesuaikan ukuran saat jendela berubah</li>
+    </ul>
+
+    <h3>Scroll Listener (onScroll)</h3>
+    <pre><code><span class="keyword">function</span> <span class="prop">onScroll</span>() {
+  <span class="keyword">if</span> (!ticking) {
+    window.requestAnimationFrame(<span class="keyword">function</span> () {
+      <span class="keyword">var</span> now = window.scrollY > <span class="number">40</span>;  <span class="comment">// trigger di 40px scroll</span>
+      <span class="keyword">if</span> (now !== scrolled) {
+        scrolled = now;
+        scrolled ? <span class="prop">hideFull</span>() : <span class="prop">showFull</span>();
+      }
+      ticking = <span class="keyword">false</span>;
+    });
+    ticking = <span class="keyword">true</span>;
+  }
+}</code></pre>
+    <p>Menggunakan pola <em>requestAnimationFrame throttling</em> untuk mencegah penembakan event scroll yang terlalu sering, menjaga performa di 60fps.</p>
+  </section>
+
+  <!-- ── 6. RIWAYAT VERSI ── -->
+  <section id="s6">
+    <h2><span class="num">6</span> Riwayat Versi &amp; Masalah yang Diperbaiki</h2>
+
+    <div class="version-list">
+      <div class="version-item">
+        <div class="v-badge">v1</div>
+        <div class="v-desc">
+          <strong>Logo statis dengan dasar CSS transition</strong>
+          <span>Implementasi awal — satu SVG per logo, transisi fade sederhana berdasarkan scroll.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v2</div>
+        <div class="v-desc">
+          <strong>Animasi staggered per huruf</strong>
+          <span>Setiap huruf dikelompokkan dalam <code>&lt;g data-i&gt;</code>. JS menerapkan delay bertahap. Efek masuk dari kiri ke kanan.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v3</div>
+        <div class="v-desc">
+          <strong>Spring animation + snappy exit</strong>
+          <span>Penambahan <code>cubic-bezier(0.22, 1.4, 0.36, 1)</code> untuk efek spring overshoot. Exit lebih cepat dan tegas.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v4</div>
+        <div class="v-desc">
+          <strong>Transisi sekuensial penuh</strong>
+          <span>Logo yang keluar harus selesai 100% sebelum logo berikutnya mulai muncul. Menghilangkan overlap yang mengganggu.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v5–6</div>
+        <div class="v-desc">
+          <strong>Penyesuaian ukuran logo</strong>
+          <span>Kalkulasi matematis ukuran short logo agar huruf PFF proporsional dengan huruf PAULSON. Penambahan <code>scaleX</code> untuk merapatkan spasi.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v7</div>
+        <div class="v-desc">
+          <strong>Pemisahan short logo menjadi 2 SVG</strong>
+          <span>Menghilangkan <code>scaleX</code> yang membuat ikon oval. Icon SVG (viewBox kotak) + Text SVG (viewBox crop) terpisah.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v8</div>
+        <div class="v-desc">
+          <strong>Fix overflow ke social icons</strong>
+          <span>Container dari fixed pixel (<code>width: 400px</code>) diubah ke <code>width: 100%</code>. Full logo dipindah ke normal flow agar container height otomatis.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge">v9</div>
+        <div class="v-desc">
+          <strong>Fix short logo tetap dalam batas parent</strong>
+          <span>Penambahan <code>max-width: 100%</code> dan <code>flex-shrink</code> agar short logo tidak overflow di kolom sempit.</span>
+        </div>
+      </div>
+      <div class="version-item">
+        <div class="v-badge final">v10 ✦ FINAL</div>
+        <div class="v-desc">
+          <strong>JS-driven sizing — short logo selalu muncul &amp; proporsional</strong>
+          <span>Ukuran short logo dihitung via <code>sizeShort()</code> dari <code>offsetHeight</code> container aktual. Menggantikan <code>height: auto</code> yang tidak bekerja reliabel pada SVG flex-item di berbagai browser. Dipanggil pada init dan window resize.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 7. INSTALASI ── -->
+  <section id="s7">
+    <h2><span class="num">7</span> Cara Instalasi di Elementor</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Buka Elementor Editor</strong>
+          <p>Masuk ke halaman yang ingin diedit, klik <em>Edit with Elementor</em>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Tambahkan HTML Widget</strong>
+          <p>Cari widget <strong>HTML</strong> di panel kiri, drag ke area header logo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Salin seluruh isi file</strong>
+          <p>Buka file <code>logo-animation copy 10.html</code>, pilih semua (<kbd>Ctrl+A</kbd>), salin (<kbd>Ctrl+C</kbd>).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Tempel ke HTML Widget</strong>
+          <p>Klik area teks di HTML Widget, tempel (<kbd>Ctrl+V</kbd>).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Update &amp; Preview</strong>
+          <p>Klik tombol <strong>Update</strong>. Buka halaman di tab baru dan scroll untuk melihat animasi bekerja.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">💡</span>
+      <div><strong>Catatan ukuran kolom:</strong> Widget ini menggunakan <code>width: 100%</code> sehingga logo akan mengikuti lebar kolom Elementor. Atur lebar kolom di Elementor (misalnya 40–50% dari lebar header) untuk mendapatkan ukuran logo yang optimal.</div>
+    </div>
+
+    <h3>Persyaratan Teknis</h3>
+    <table>
+      <thead><tr><th>Persyaratan</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td>WordPress</td><td>Versi 5.0 atau lebih baru</td></tr>
+        <tr><td>Elementor</td><td>Free atau Pro — widget HTML tersedia di keduanya</td></tr>
+        <tr><td>Browser</td><td>Chrome 88+, Firefox 89+, Safari 15+, Edge 88+</td></tr>
+        <tr><td>JavaScript</td><td>Harus aktif (digunakan untuk animasi &amp; sizing)</td></tr>
+        <tr><td>Library Eksternal</td><td>Tidak ada — murni Vanilla JS, tidak memerlukan jQuery/GSAP</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── 8. REFERENSI ── -->
+  <section id="s8">
+    <h2><span class="num">8</span> Referensi Variabel &amp; Konstanta</h2>
+
+    <h3>Selector CSS</h3>
+    <table>
+      <thead><tr><th>Selector</th><th>Elemen</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>#pfnWrap</code></td><td><code>&lt;div&gt;</code></td><td>Container utama, width:100% of Elementor column</td></tr>
+        <tr><td><code>#pfnFull</code></td><td><code>&lt;div&gt;</code></td><td>Wrapper full logo (normal flow)</td></tr>
+        <tr><td><code>#pfnShort</code></td><td><code>&lt;div&gt;</code></td><td>Wrapper short logo (absolute overlay)</td></tr>
+        <tr><td><code>.pfn-short-icon</code></td><td><code>&lt;svg&gt;</code></td><td>Ikon bulat, viewBox 0 0 40 40</td></tr>
+        <tr><td><code>.pfn-short-text</code></td><td><code>&lt;svg&gt;</code></td><td>Teks PFF, viewBox 54 0 112 40</td></tr>
+        <tr><td><code>[data-i]</code></td><td><code>&lt;g&gt;</code></td><td>Tiap huruf/elemen yang dianimasikan (0–16 full, 0–3 short)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Warna Brand</h3>
+    <table>
+      <thead><tr><th>Warna</th><th>Kode Hex</th><th>Digunakan Pada</th></tr></thead>
+      <tbody>
+        <tr><td>Putih</td><td><code>#FFFFFF</code></td><td>Semua huruf logo, latar ikon</td></tr>
+        <tr><td>Merah Brand</td><td><code>#DE012B</code></td><td>Elemen chevron di dalam ikon</td></tr>
+        <tr><td>Biru Brand</td><td><code>#1D428A</code></td><td>Detail biru di tengah ikon</td></tr>
+      </tbody>
+    </table>
+
+    <h3>File Output</h3>
+    <table>
+      <thead><tr><th>File</th><th>Status</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><code>logo-animation copy 10.html</code></td><td>✅ Final</td><td>Versi produksi — gunakan file ini untuk Elementor</td></tr>
+        <tr><td><code>logo-animation copy 1–9.html</code></td><td>📁 Arsip</td><td>Versi iterasi pengembangan</td></tr>
+        <tr><td><code>DOKUMENTASI.html</code></td><td>📄 Dokumen ini</td><td>Dokumentasi teknis lengkap</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <strong>Paulson Fire &amp; Flood</strong> · Logo Scroll Widget · Versi Final: v10 · 29 April 2026<br>
+  Dibuat dengan HTML · CSS · Vanilla JavaScript · SVG · Tanpa library eksternal
+</footer>
+
+</body>
+</html>
