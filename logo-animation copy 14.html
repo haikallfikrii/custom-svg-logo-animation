@@ -1,0 +1,388 @@
+<!-- ============================================================
+     PAULSON FIRE & FLOOD — Logo Scroll Widget  v14
+     Paste this entire content into an Elementor HTML Widget.
+     ============================================================ -->
+
+<style>
+  /*
+   * v8 — Width follows parent div, no overflow into social icons.
+   *
+   * ROOT CAUSE of overflow:
+   *   Fixed pixel widths (e.g. width:400px) on .pfn-wrap cause the element
+   *   to exceed its Elementor flex-column allocation and paint over siblings.
+   *
+   * FIX:
+   *   .pfn-wrap        → width:100%  (always matches its Elementor column)
+   *   .pfn-full        → taken OUT of position:absolute, placed in normal flow.
+   *                      Its SVG uses width:100% max-width:550px height:auto, so
+   *                      .pfn-wrap auto-sizes its height from the SVG aspect ratio.
+   *                      This removes the need for any explicit height declaration.
+   *   .pfn-short       → stays position:absolute, overlays on .pfn-wrap.
+   *
+   * Short logo sizing (matched to 550px full-logo cap height):
+   *   Full logo at 550px  → height = 550×(46/166) = 152.4px
+   *   PAULSON cap         = 19.84×(550/166)        = 65.7px
+   *   Short icon height   = 65.7×(40/36)           = 73px → rounded to 65px
+   *     (slightly smaller to keep badge compact)
+   *   Short text width    = 65×(112/40)            = 182px
+   *   Short total         = 65 + 8 + 182           = 255px
+   *
+   * Mobile (≤767px): short sizes scale to 40% of desktop.
+   */
+
+  .pfn-wrap {
+    position: relative;
+    width: 100%;        /* always fills the Elementor column — never overflows */
+    overflow: visible;  /* allow spring-bounce to paint outside bounds */
+  }
+
+  /* ── Full logo: in normal flow so .pfn-wrap height auto-sizes ── */
+  .pfn-full {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+  }
+  .pfn-full svg {
+    display: block;
+    width: 100%;
+    max-width: 550px;   /* cap at 550px even if column is wider */
+    height: auto;       /* aspect ratio 166:46 maintained automatically */
+  }
+
+  /* ── Short logo: absolute overlay, left-aligned ─────────── */
+  .pfn-short {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    max-width: 100%;
+  }
+
+  /*
+   * NO width/height here — JS sets them dynamically on init + resize.
+   * flex-shrink:0 prevents flex from fighting with JS-set dimensions.
+   */
+  .pfn-short-icon,
+  .pfn-short-text {
+    flex-shrink: 0;
+    display: block;
+  }
+
+  /*
+   * v13 — Icon spin animation.
+   * transform-box:fill-box makes transform-origin relative to the <g> bounding box,
+   * so rotate(deg) spins around the visual center of the icon (≈ the circle center).
+   */
+  .pfn-short-icon g[data-spin] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+</style>
+
+<div class="pfn-wrap" id="pfnWrap">
+
+  <!-- ══════════ FULL LOGO ══════════ (in normal flow — sets .pfn-wrap height) -->
+  <div class="pfn-full" id="pfnFull" aria-label="Paulson Fire and Flood">
+    <svg xmlns="http://www.w3.org/2000/svg" width="166" height="46" viewBox="0 0 166 46" fill="none">
+      <!-- P -->
+      <g data-i="0">
+        <path d="M7.49521 9.37047C9.43641 9.37047 11.077 10.0318 12.417 11.3543C13.7551 12.6769 14.4261 14.2826 14.4261 16.1714C14.4261 18.0603 13.7571 19.666 12.417 20.9885C11.077 22.3111 9.43835 22.9724 7.49521 22.9724H4.52622V29.2071H0V9.37047H7.49521ZM7.49521 18.7216C8.19334 18.7216 8.76736 18.4772 9.22115 17.9846C9.67299 17.494 9.89989 16.889 9.89989 16.1714C9.89989 15.4539 9.67299 14.8489 9.22115 14.3582C8.7693 13.8676 8.19334 13.6213 7.49521 13.6213H4.52622V18.7216H7.49521Z" fill="white"/>
+      </g>
+      <!-- A -->
+      <g data-i="1">
+        <path d="M33.838 29.2071L32.7773 26.0888H25.1599L24.1689 29.2071H19.218L25.9492 9.37047H31.7184L38.4651 29.2071H33.8342H33.838ZM31.3306 21.8379L28.8503 14.5541L26.5309 21.8379H31.3306Z" fill="white"/>
+      </g>
+      <!-- U -->
+      <g data-i="2">
+        <path d="M58.8059 27.7624C57.3728 28.9899 55.5441 29.6046 53.3179 29.6046C51.0916 29.6046 49.2629 28.9899 47.8298 27.7624C46.3967 26.5348 45.6811 24.8806 45.6811 22.8037V9.37047H50.2073V22.4061C50.2073 24.2581 51.2448 25.1831 53.3198 25.1831C55.3948 25.1831 56.4323 24.2581 56.4323 22.4061V9.37047H60.9585V22.8017C60.9585 24.8806 60.241 26.5329 58.8079 27.7604L58.8059 27.7624Z" fill="white"/>
+      </g>
+      <!-- L -->
+      <g data-i="3">
+        <path d="M74.9579 24.8418H82.0284V29.2052H70.4317V9.37047H74.9579V24.8418Z" fill="white"/>
+      </g>
+      <!-- S -->
+      <g data-i="4">
+        <path d="M96.8794 29.6027C94.8606 29.6027 93.1793 29.1645 91.8315 28.286C90.4837 27.4075 89.5257 26.2129 88.9614 24.7022L92.8651 22.4353C93.6563 24.2679 95.0429 25.1832 97.0229 25.1832C98.8128 25.1832 99.7107 24.6441 99.7107 23.5678C99.7107 22.9821 99.4217 22.5245 98.8477 22.1929C98.2718 21.8632 97.1935 21.4792 95.6092 21.0448C94.7792 20.8179 94.0539 20.5639 93.4314 20.2788C92.8089 19.9957 92.2019 19.6233 91.6065 19.1599C91.0131 18.6964 90.5593 18.1165 90.2491 17.4165C89.9368 16.7183 89.7817 15.9155 89.7817 15.0079C89.7817 13.1753 90.4372 11.7112 91.7481 10.6155C93.059 9.51983 94.6182 8.97102 96.4295 8.97102C98.0507 8.97102 99.4838 9.35306 100.729 10.1191C101.974 10.8851 102.953 11.9943 103.671 13.4488L99.8523 15.6867C99.4935 14.9303 99.0513 14.3602 98.5219 13.9724C97.9945 13.5864 97.2963 13.3906 96.4295 13.3906C95.7507 13.3906 95.2271 13.536 94.8606 13.8289C94.4941 14.1217 94.3099 14.4766 94.3099 14.8916C94.3099 15.3822 94.5406 15.8088 95.0022 16.1657C95.4637 16.5244 96.4217 16.922 97.8742 17.3564C98.6654 17.6026 99.2782 17.8004 99.7126 17.9517C100.145 18.103 100.698 18.3531 101.367 18.7022C102.036 19.0513 102.546 19.4197 102.895 19.8076C103.244 20.1954 103.554 20.7054 103.828 21.3376C104.101 21.9718 104.237 22.6932 104.237 23.5057C104.237 25.3946 103.558 26.882 102.201 27.9679C100.843 29.0539 99.0707 29.5969 96.8833 29.5969L96.8794 29.6027Z" fill="white"/>
+      </g>
+      <!-- O icon — redesigned: red bg + white ring + white leaves + blue water + red fire -->
+      <g data-i="5">
+        <!-- Red circle + proportional white ring (stroke-width 2 ≈ proportional to short-logo ring) -->
+        <path d="M122.896 8.97296C117.208 8.97296 112.599 13.5903 112.599 19.2878C112.599 24.9854 117.208 29.6027 122.896 29.6027C128.584 29.6027 133.192 24.9854 133.192 19.2878C133.192 13.5903 128.582 8.97296 122.896 8.97296Z" fill="#DE012B" stroke="white" stroke-width="2"/>
+        <!-- Left maple leaf: white -->
+        <path d="M120.996 14.2516L119.565 13.9414L120.049 17.6453L118.688 16.8386L118.186 18.0836L115.789 17.3719L116.487 19.8774L115.302 20.4941L118.884 23.9246L118.562 25.319L122.592 24.7197V12.1805L120.994 14.2516H120.996Z" fill="white"/>
+        <!-- Right maple leaf: white -->
+        <path d="M130.49 20.496L129.306 19.8794L130.004 17.3738L127.607 18.0855L127.105 16.8405L125.743 17.6473L126.228 13.9433L124.797 14.2536L123.199 12.1805V24.7236L127.231 25.3228L126.909 23.9285L130.49 20.498V20.496Z" fill="white"/>
+        <!-- Blue water-drop detail (right side) — complete corrected paths -->
+        <path d="M126.744 19.6234C126.608 19.3015 126.408 19.0086 126.166 18.7565L123.845 16.3538V23.9944C124.079 23.9944 124.31 23.9673 124.539 23.9169C125.675 23.6667 126.579 22.7999 126.88 21.6751C127.066 20.9867 127.011 20.2614 126.744 19.6214V19.6234ZM126.333 21.5975C126.251 21.8613 126.129 22.1114 125.968 22.3383C125.809 22.5613 125.619 22.7591 125.4 22.922C125.365 22.9492 125.322 22.9628 125.28 22.9628C125.218 22.9628 125.156 22.9317 125.119 22.8813C125.064 22.8096 125.064 22.7087 125.125 22.6273C125.128 22.6234 125.132 22.6215 125.136 22.6176C125.332 22.476 125.501 22.3034 125.64 22.1056C125.786 21.8981 125.896 21.6693 125.964 21.423C125.964 21.4172 125.968 21.4114 125.972 21.4094C126.042 21.3435 126.125 21.3241 126.199 21.3454C126.249 21.3609 126.292 21.3958 126.317 21.4424C126.342 21.4909 126.348 21.5452 126.333 21.5956V21.5975ZM126.393 20.9789C126.393 20.9789 126.389 20.9847 126.387 20.9867C126.176 21.1457 125.935 20.9052 126.094 20.6938C126.096 20.6919 126.102 20.688 126.102 20.688C126.313 20.529 126.554 20.7695 126.395 20.9808L126.393 20.9789Z" fill="#1D428A"/>
+        <!-- Fire detail (left side): red so it shows against the white leaf -->
+        <path d="M121.948 23.9964C121.715 23.9964 121.483 23.9712 121.254 23.9188C120.117 23.6687 119.214 22.8037 118.913 21.677C118.882 21.5626 118.859 21.4463 118.841 21.3299C118.717 20.5115 118.929 19.6835 119.411 19.0241C119.481 19.509 119.588 19.8794 119.894 20.2672C119.894 20.2672 119.908 20.0539 119.976 19.7029C120.179 18.6363 120.691 17.655 121.446 16.8754L121.95 16.3538V23.9944L121.948 23.9964Z" fill="#DE012B"/>
+      </g>
+      <!-- N + star -->
+      <g data-i="6">
+        <path d="M152.121 9.37047H156.647V29.2071H153.253L145.616 18.4384V29.2071H141.09V9.37047H144.484L152.121 20.1391V9.37047Z" fill="white"/>
+        <path d="M164.85 1.14028C164.08 0.378154 163.145 0 162.05 0C160.954 0 160.019 0.380094 159.25 1.14028C158.48 1.90241 158.1 2.83713 158.1 3.95802C158.1 5.0789 158.48 6.01362 159.25 6.77381C160.019 7.53594 160.954 7.91603 162.05 7.91603C163.145 7.91603 164.08 7.53594 164.85 6.77381C165.62 6.01168 166 5.07696 166 3.95802C166 2.83907 165.62 1.90241 164.85 1.14028ZM162.079 7.01234H162.019C161.821 5.43573 160.576 4.18879 159.001 3.98904V3.92893C160.574 3.73112 161.819 2.48224 162.019 0.905631H162.079C162.277 2.48224 163.524 3.72918 165.096 3.92893V3.98904C163.524 4.18685 162.277 5.43573 162.079 7.01234Z" fill="white"/>
+      </g>
+      <!-- F (FIRE) -->
+      <g data-i="7">
+        <path d="M4.80353 38.8801H1.80932V40.4082H4.74729V42.1516H1.80932V45.0624H0V37.1367H4.80353V38.8801Z" fill="white"/>
+      </g>
+      <!-- I -->
+      <g data-i="8">
+        <path d="M14.6937 37.1367H16.5011V45.0624H14.6937V37.1367Z" fill="white"/>
+      </g>
+      <!-- R -->
+      <g data-i="9">
+        <path d="M30.8322 45.0624L29.3389 42.458H28.4818V45.0624H26.6744V37.1367H29.8393C30.5936 37.1367 31.2336 37.4004 31.7611 37.9299C32.2885 38.4593 32.5523 39.0992 32.5523 39.8555C32.5523 40.3384 32.4185 40.7864 32.1508 41.1975C31.8832 41.6086 31.5303 41.9286 31.094 42.1555L32.7792 45.0663H30.8341L30.8322 45.0624ZM28.4818 40.8717H29.8373C30.0855 40.8717 30.2989 40.7747 30.4753 40.5769C30.6518 40.3811 30.741 40.1387 30.741 39.8517C30.741 39.5646 30.6518 39.3242 30.4753 39.1264C30.2989 38.9305 30.0855 38.8316 29.8373 38.8316H28.4818V40.8717Z" fill="white"/>
+      </g>
+      <!-- E -->
+      <g data-i="10">
+        <path d="M44.2499 43.319H47.4148V45.0624H42.4406V37.1367H47.3585V38.8801H44.2499V40.193H47.0754V41.915H44.2499V43.319Z" fill="white"/>
+      </g>
+      <!-- & -->
+      <g data-i="11">
+        <path d="M69.7491 44.5407L68.3373 45.3572L67.6392 44.5989C67.0438 45.0139 66.3612 45.2195 65.5913 45.2195C64.7613 45.2195 64.0826 45.0042 63.5551 44.5737C63.0276 44.1432 62.7639 43.5614 62.7639 42.8303C62.7639 42.3707 62.8744 41.9402 63.0974 41.5407C63.3205 41.1412 63.6307 40.8116 64.0302 40.5556C63.8111 40.1774 63.7025 39.7585 63.7025 39.2989C63.7025 38.628 63.9371 38.0733 64.4103 37.6351C64.8816 37.1968 65.4924 36.9777 66.2468 36.9777C66.8344 36.9777 67.3541 37.125 67.8059 37.4198C68.2578 37.7146 68.6049 38.1451 68.8454 38.7094L67.2979 39.6034C67.0787 39.0294 66.7355 38.7424 66.2701 38.7424C66.0432 38.7424 65.8609 38.8044 65.7213 38.9285C65.5816 39.0527 65.5118 39.2136 65.5118 39.4095C65.5118 39.5452 65.5448 39.6829 65.6088 39.8225C65.6728 39.9622 65.7406 40.0708 65.8124 40.1503C65.8822 40.2278 65.9947 40.352 66.146 40.5207L67.6043 42.1477C67.7594 41.787 67.8835 41.372 67.9727 40.9066L69.4756 41.7657C69.3089 42.3843 69.0684 42.937 68.7523 43.4276L69.751 44.5407H69.7491Z" fill="white"/>
+      </g>
+      <!-- F (FLOOD) -->
+      <g data-i="12">
+        <path d="M90.0182 38.8801H87.024V40.4082H89.9619V42.1516H87.024V45.0624H85.2146V37.1367H90.0182V38.8801Z" fill="white"/>
+      </g>
+      <!-- L -->
+      <g data-i="13">
+        <path d="M101.716 43.319H104.541V45.0624H99.9084V37.1367H101.716V43.319Z" fill="white"/>
+      </g>
+      <!-- O -->
+      <g data-i="14">
+        <path d="M120.387 44.0307C119.588 44.8239 118.616 45.2195 117.47 45.2195C116.324 45.2195 115.353 44.8239 114.554 44.0307C113.755 43.2376 113.355 42.2602 113.355 41.0986C113.355 39.937 113.755 38.9576 114.554 38.1664C115.353 37.3733 116.324 36.9777 117.47 36.9777C118.616 36.9777 119.588 37.3733 120.387 38.1664C121.186 38.9596 121.585 39.937 121.585 41.0986C121.585 42.2602 121.186 43.2395 120.387 44.0307ZM115.828 42.7974C116.268 43.2356 116.817 43.4548 117.472 43.4548C118.128 43.4548 118.677 43.2356 119.117 42.7974C119.557 42.3591 119.778 41.7928 119.778 41.0986C119.778 40.4043 119.557 39.8381 119.117 39.3998C118.677 38.9615 118.128 38.7424 117.472 38.7424C116.817 38.7424 116.268 38.9615 115.828 39.3998C115.388 39.8381 115.166 40.4043 115.166 41.0986C115.166 41.7928 115.388 42.3591 115.828 42.7974Z" fill="white"/>
+      </g>
+      <!-- O -->
+      <g data-i="15">
+        <path d="M138.11 44.0307C137.311 44.8239 136.339 45.2195 135.193 45.2195C134.047 45.2195 133.075 44.8239 132.276 44.0307C131.477 43.2376 131.078 42.2602 131.078 41.0986C131.078 39.937 131.477 38.9576 132.276 38.1664C133.075 37.3733 134.047 36.9777 135.193 36.9777C136.339 36.9777 137.311 37.3733 138.11 38.1664C138.909 38.9596 139.308 39.937 139.308 41.0986C139.308 42.2602 138.909 43.2395 138.11 44.0307ZM133.549 42.7974C133.989 43.2356 134.538 43.4548 135.193 43.4548C135.849 43.4548 136.397 43.2356 136.838 42.7974C137.278 42.3591 137.499 41.7928 137.499 41.0986C137.499 40.4043 137.278 39.8381 136.838 39.3998C136.397 38.9615 135.849 38.7424 135.193 38.7424C134.538 38.7424 133.989 38.9615 133.549 39.3998C133.108 39.8381 132.887 40.4043 132.887 41.0986C132.887 41.7928 133.108 42.3591 133.549 42.7974Z" fill="white"/>
+      </g>
+      <!-- D -->
+      <g data-i="16">
+        <path d="M152.307 37.1367C153.401 37.1367 154.314 37.5168 155.047 38.275C155.782 39.0333 156.149 39.9758 156.149 41.1005C156.149 42.2253 155.782 43.1658 155.047 43.926C154.312 44.6843 153.399 45.0644 152.307 45.0644H149.142V37.1386H152.307V37.1367ZM152.307 43.319C152.933 43.319 153.44 43.1174 153.827 42.714C154.215 42.3106 154.409 41.7715 154.409 41.1005C154.409 40.4296 154.215 39.8904 153.827 39.4871C153.44 39.0837 152.933 38.882 152.307 38.882H150.951V43.321H152.307V43.319Z" fill="white"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ══════════ SHORT LOGO ══════════ -->
+  <div class="pfn-short" id="pfnShort" aria-label="PFF" aria-hidden="true">
+
+    <!--
+      SVG 1: Icon only — viewBox "-2 -2 44 44".
+      overflow="visible" allows the proclaim star (data-i=4) to render above
+      the ring without clipping, without enlarging the layout box.
+      Icon (data-i=0) slides in/out with no spin.
+      Star (data-i=4) slides in/out AND spins 360°.
+    -->
+    <svg class="pfn-short-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" fill="none" overflow="visible">
+
+      <!-- ── Icon badge (no spin) ── -->
+      <g data-i="0">
+        <!-- Red background circle + white ring border -->
+        <path d="M20.0019 0C8.95375 0 0 8.95281 0 20C0 31.0472 8.95375 40 20.0019 40C31.05 40 40 31.0472 40 20C40 8.95281 31.0462 0 20.0019 0Z" fill="#DE012B" stroke="white" stroke-width="4"/>
+        <!-- Left maple leaf: white -->
+        <path d="M16.3104 10.2351L13.5305 9.63346L14.4722 16.8153L11.8279 15.2511L10.8522 17.665L6.19644 16.2851L7.55249 21.1431L5.25096 22.3389L12.2083 28.9905L11.583 31.694L19.4105 30.5321V6.21928L16.3066 10.2351H16.3104Z" fill="white"/>
+        <!-- Right maple leaf: white -->
+        <path d="M34.753 22.3426L32.4515 21.1469L33.8075 16.2888L29.1517 17.6688L28.1761 15.2548L25.5318 16.819L26.4735 9.63722L23.6936 10.2388L20.5897 6.21928V30.5396L28.4209 31.7015L27.7956 28.998L34.753 22.3464V22.3426Z" fill="white"/>
+        <!-- Blue water-drop detail (right side) -->
+        <path d="M27.4754 20.6506C27.2117 20.0264 26.8238 19.4586 26.3529 18.9698L21.844 14.311V29.1258C22.2998 29.1258 22.748 29.0732 23.1925 28.9754C25.3999 28.4904 27.1552 26.8096 27.7391 24.6288C28.1007 23.2939 27.9952 21.8876 27.4754 20.6468V20.6506ZM26.6768 24.4784C26.5186 24.9897 26.2813 25.4748 25.9687 25.9147C25.6598 26.3471 25.2907 26.7307 24.865 27.0465C24.7972 27.0991 24.7143 27.1255 24.6315 27.1255C24.5109 27.1255 24.3904 27.0653 24.3188 26.9675C24.2133 26.8284 24.2133 26.6329 24.3301 26.475C24.3376 26.4674 24.3452 26.4637 24.3527 26.4562C24.7332 26.1817 25.0609 25.847 25.3321 25.4635C25.6146 25.0612 25.8293 24.6175 25.9611 24.1399C25.9611 24.1287 25.9687 24.1174 25.9762 24.1136C26.1118 23.9858 26.2738 23.9482 26.4169 23.9895C26.5149 24.0196 26.5977 24.0873 26.6467 24.1775C26.6957 24.2715 26.707 24.3768 26.6768 24.4746V24.4784ZM26.7936 23.2789C26.7936 23.2789 26.7861 23.2902 26.7823 23.2939C26.3717 23.6022 25.9046 23.136 26.2135 22.7261C26.2173 22.7224 26.2286 22.7149 26.2286 22.7149C26.6392 22.4065 27.1063 22.8728 26.7974 23.2826L26.7936 23.2789Z" fill="#1D428A"/>
+        <!-- Fire detail (left side): red so it shows against the white leaf -->
+        <path d="M18.16 29.1296C17.708 29.1296 17.256 29.0807 16.8115 28.9792C14.6041 28.4941 12.8488 26.8171 12.2649 24.6325C12.2046 24.4107 12.1594 24.1851 12.1255 23.9595C11.8845 22.3727 12.295 20.7671C13.233 19.4887C13.3686 20.4287 13.5758 21.1469 14.1709 21.8989C14.1709 21.8989 14.1973 21.4853 14.3291 20.8047C14.7246 18.7367 15.7191 16.8341 17.1844 15.3225L18.1638 14.311V29.1258L18.16 29.1296Z" fill="#DE012B"/>
+      </g>
+
+      <!--
+        ── Proclaim star — separate animated element, data-spin = spins on enter/exit.
+        Positioned ABOVE the ring (ring top ≈ y=−2; star bottom ≈ y=−3) so there is
+        a clear visual gap between the star and the badge ring.
+        Original path in 166×46 space (x≈158–166, y≈0–8).
+        transform: scale(0.75) → 6×6 units; translate to place star at (32, −9)→(38, −3).
+        overflow="visible" on the parent SVG lets this render above the viewBox top.
+      -->
+      <g data-i="4" data-spin>
+        <g transform="translate(-280, -19) scale(2.0)">
+          <path d="M164.85 1.14028C164.08 0.378154 163.145 0 162.05 0C160.954 0 160.019 0.380094 159.25 1.14028C158.48 1.90241 158.1 2.83713 158.1 3.95802C158.1 5.0789 158.48 6.01362 159.25 6.77381C160.019 7.53594 160.954 7.91603 162.05 7.91603C163.145 7.91603 164.08 7.53594 164.85 6.77381C165.62 6.01168 166 5.07696 166 3.95802C166 2.83907 165.62 1.90241 164.85 1.14028ZM162.079 7.01234H162.019C161.821 5.43573 160.576 4.18879 159.001 3.98904V3.92893C160.574 3.73112 161.819 2.48224 162.019 0.905631H162.079C162.277 2.48224 163.524 3.72918 165.096 3.92893V3.98904C163.524 4.18685 162.277 5.43573 162.079 7.01234Z" fill="white"/>
+        </g>
+      </g>
+
+    </svg>
+
+    <!--
+      SVG 2: PFF letters only — viewBox "54 0 112 40".
+      Crop: x=54 → x=166, showing only the P-F-F letter area
+      (P starts at x≈58, last F ends at x=164; 4px margins each side).
+      No scaleX needed — letter spacing is naturally tighter at this crop.
+    -->
+    <svg class="pfn-short-text" xmlns="http://www.w3.org/2000/svg" viewBox="54 0 112 40" fill="none">
+      <!-- P -->
+      <g data-i="1">
+        <path d="M72.0333 2C75.6632 2 78.7318 3.19818 81.2391 5.59455C83.7464 7.99092 85 10.9138 85 14.3449C85 17.7761 83.7464 20.6808 81.2391 23.0953C78.7318 25.4917 75.6632 26.6899 72.0333 26.6899H66.4761V38H58V2H72.0333ZM72.0333 18.9743C73.343 18.9743 74.4096 18.5386 75.2703 17.6309C76.1123 16.7413 76.5426 15.6339 76.5426 14.3449C76.5426 13.056 76.1123 11.9486 75.2703 11.059C74.4283 10.1694 73.343 9.71558 72.0333 9.71558H66.4761V18.9743H72.0333Z" fill="white"/>
+      </g>
+      <!-- F -->
+      <g data-i="2">
+        <path d="M122 9.91528H108.291V16.8502H121.744V24.7655H108.291V38H100V2H122V9.91528Z" fill="white"/>
+      </g>
+      <!-- F -->
+      <g data-i="3">
+        <path d="M164 9.91528H150.291V16.8502H163.744V24.7655H150.291V38H142V2H164V9.91528Z" fill="white"/>
+      </g>
+    </svg>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var pfnWrap  = document.getElementById('pfnWrap');
+  var fullEl   = document.getElementById('pfnFull');
+  var shortEl  = document.getElementById('pfnShort');
+  var shortIcon = shortEl.querySelector('.pfn-short-icon');
+  var shortText = shortEl.querySelector('.pfn-short-text');
+
+  /*
+   * sizeShort() — computes short-logo SVG sizes from the container's
+   * actual rendered height so they scale with any column width.
+   *
+   * .pfn-wrap height is set by .pfn-full svg (width:100%; height:auto;
+   * aspect-ratio 166:46).  Once that is known, we derive:
+   *
+   *   PAULSON cap height = wrapH × (19.84 / 46)   [y9.37→y29.21 / 46 total]
+   *   Short icon height  = capH  × (40 / 36)       [icon fills full SVG height;
+   *                                                  letters span 36/40 of SVG]
+   *   Short text width   = iconH × (112 / 40)      [viewBox 54 0 112 40]
+   *
+   * This keeps the PFF cap height visually equal to the PAULSON cap height
+   * and scales automatically when the Elementor column resizes.
+   */
+  function sizeShort() {
+    var wrapH  = pfnWrap.offsetHeight;
+    if (!wrapH) return;                   /* guard: layout not ready yet */
+    var capH   = wrapH * (19.84 / 46);
+    var iconSz = Math.round(capH * (40 / 36));
+    var textW  = Math.round(iconSz * (112 / 40));
+    shortIcon.style.width  = iconSz + 'px';
+    shortIcon.style.height = iconSz + 'px';
+    shortText.style.width  = textW  + 'px';
+    shortText.style.height = iconSz + 'px';
+  }
+
+  var STEP     = 28;
+  var DUR_IN   = 220;
+  var DUR_OUT  = 150;
+  var SLIP_IN  = -10;
+  var SLIP_OUT =  10;
+  var SPRING   = 'cubic-bezier(0.22, 1.4, 0.36, 1)';
+  var EASE_OUT = 'cubic-bezier(0.55, 0, 1, 0.45)';
+
+  /* querySelectorAll finds g[data-i] across both child SVGs inside pfnShort */
+  var fullGs   = Array.from(fullEl.querySelectorAll('g[data-i]'));
+  var shortGs  = Array.from(shortEl.querySelectorAll('g[data-i]'));
+  var scrolled  = false;
+  var ticking   = false;
+  var pending   = null;
+  var spinAngle = 0;  /* tracks current rotation target for the data-spin icon */
+
+  function tx(x)       { return 'translateX(' + x + 'px)'; }
+  function txr(x, deg) { return 'translateX(' + x + 'px) rotate(' + deg + 'deg)'; }
+
+  function snap(g, visible, xOffset) {
+    g.style.transition = 'none';
+    g.style.opacity    = visible ? '1' : '0';
+    if (g.hasAttribute('data-spin')) {
+      spinAngle = 0;
+      g.style.transform = visible ? txr(0, 0) : txr(xOffset, 0);
+    } else {
+      g.style.transform = tx(visible ? 0 : xOffset);
+    }
+  }
+
+  function anim(g, visible, delay) {
+    var dur    = visible ? DUR_IN  : DUR_OUT;
+    var easing = visible ? SPRING  : EASE_OUT;
+    var toX    = visible ? 0       : SLIP_OUT;
+    g.style.transition = [
+      'opacity '   + dur + 'ms ' + easing + ' ' + delay + 'ms',
+      'transform ' + dur + 'ms ' + easing + ' ' + delay + 'ms'
+    ].join(', ');
+    g.style.opacity = visible ? '1' : '0';
+    if (g.hasAttribute('data-spin')) {
+      /*
+       * Oscillate between 0° and −360°.
+       *   Enter: current → current−360  = 360° CCW spin (slides in + spins)
+       *   Exit:  current → current+360  = 360° CW  spin (slides out + spins)
+       * CSS interpolates numeric values linearly, so −360→0 and 0→−360 are
+       * always full 360° spins (never shortcut to 0° by matrix equivalence).
+       */
+      var newAngle = visible ? spinAngle - 360 : spinAngle + 360;
+      g.style.transform = txr(toX, newAngle);
+      spinAngle = newAngle;
+    } else {
+      g.style.transform = tx(toX);
+    }
+  }
+
+  function stagger(groups, visible, rtl) {
+    var n = groups.length;
+    groups.forEach(function (g, i) {
+      var idx = rtl ? (n - 1 - i) : i;
+      anim(g, visible, idx * STEP);
+    });
+  }
+
+  function showFull() {
+    if (pending) { clearTimeout(pending); pending = null; }
+    /* 1. Short logo exits right-to-left */
+    stagger(shortGs, false, true);
+    shortEl.setAttribute('aria-hidden', 'true');
+    /* 2. After short is gone: enter full logo */
+    pending = setTimeout(function () {
+      stagger(fullGs, true, false);
+      fullEl.removeAttribute('aria-hidden');
+    }, (shortGs.length - 1) * STEP + DUR_OUT);
+  }
+
+  function hideFull() {
+    if (pending) { clearTimeout(pending); pending = null; }
+    /* 1. Full logo exits right-to-left */
+    stagger(fullGs, false, true);
+    fullEl.setAttribute('aria-hidden', 'true');
+    /* 2. After full is gone: enter short logo */
+    pending = setTimeout(function () {
+      stagger(shortGs, true, false);
+      shortEl.removeAttribute('aria-hidden');
+    }, (fullGs.length - 1) * STEP + DUR_OUT);
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(function () {
+        var now = window.scrollY > 40;
+        if (now !== scrolled) {
+          scrolled = now;
+          scrolled ? hideFull() : showFull();
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  /* Init: hard-set states, no transition */
+  fullGs.forEach(function (g)  { snap(g, true,  SLIP_IN); });
+  shortGs.forEach(function (g) { snap(g, false, SLIP_IN); });
+
+  window.addEventListener('scroll', onScroll,  { passive: true });
+  window.addEventListener('resize', sizeShort, { passive: true });
+
+  /* Wait two frames: first for layout paint, second for scroll check */
+  requestAnimationFrame(function () {
+    sizeShort();   /* size short logo once layout height is known */
+    requestAnimationFrame(function () { onScroll(); });
+  });
+})();
+</script>
